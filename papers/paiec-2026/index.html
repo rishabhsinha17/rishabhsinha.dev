@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Predicting AI Evaluation Outcomes on Unseen Benchmarks: A Shrinkage-First Hierarchical Model and Matched-Pair Live Evaluation</title>
+<meta name="description" content="A hierarchical model predicts whether an AI system will solve an item on a new benchmark, given 0 to 31 labels for that system.">
+<meta name="citation_title" content="Predicting AI Evaluation Outcomes on Unseen Benchmarks: A Shrinkage-First Hierarchical Model and Matched-Pair Live Evaluation">
+<meta name="citation_author" content="Rishabh Sinha">
+<meta name="citation_publication_date" content="2026/12/09">
+<meta name="citation_abstract_html_url" content="https://rishabhsinha.dev/papers/paiec-2026/">
+<meta name="citation_pdf_url" content="https://rishabhsinha.dev/papers/paiec-2026/paiec-2026.pdf">
+<meta name="citation_conference_title" content="Predictive AI Evaluation Competition (PAIEC), NeurIPS 2026">
+<link rel="canonical" href="https://rishabhsinha.dev/papers/paiec-2026/">
+<link rel="alternate" type="application/pdf" href="https://rishabhsinha.dev/papers/paiec-2026/paiec-2026.pdf">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Predicting AI Evaluation Outcomes on Unseen Benchmarks: A Shrinkage-First Hierarchical Model and Matched-Pair Live Evaluation">
+<meta property="og:description" content="A hierarchical model predicts whether an AI system will solve an item on a new benchmark, given 0 to 31 labels for that system.">
+<meta property="og:url" content="https://rishabhsinha.dev/papers/paiec-2026/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&amp;family=Source+Serif+4:opsz,wght@8..60,600&amp;display=swap">
+<link rel="stylesheet" href="/writing/writing.css">
+<style>
+  .post-title { font-size: clamp(1.625rem, 4vw, 2.125rem); overflow-wrap: anywhere; }
+  .citation_author { margin: .65rem 0 .2rem; font-size: 1.125rem; }
+  .paper-links { margin-top: .7rem; font-size: 1rem; }
+  .prose, .prose h2 { margin-top: 1.35rem; }
+  .prose p { margin-top: .65rem; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Predicting AI Evaluation Outcomes on Unseen Benchmarks: A Shrinkage-First Hierarchical Model and Matched-Pair Live Evaluation",
+  "url": "https://rishabhsinha.dev/papers/paiec-2026/",
+  "author": {
+    "@type": "Person",
+    "name": "Rishabh Sinha",
+    "url": "https://rishabhsinha.dev/"
+  },
+  "datePublished": "2026-12-09",
+  "inLanguage": "en",
+  "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://rishabhsinha.dev/papers/paiec-2026/paiec-2026.pdf",
+    "encodingFormat": "application/pdf"
+  },
+  "sameAs": "https://openreview.net/forum?id=5P6t3ancaQ",
+  "about": {
+    "@type": "Event",
+    "name": "Predictive AI Evaluation Competition (PAIEC), NeurIPS 2026",
+    "url": "https://neurips.cc/virtual/2026/loc/sydney/183166"
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+  <a class="home" href="/">Rishabh Sinha</a>
+  <nav aria-label="Site"><ul class="slash"><li><a href="/#research">Research</a></li><li><a href="/writing/">Writing</a></li></ul></nav>
+</header>
+<main id="main-content">
+  <article class="post">
+    <header>
+      <h1 class="post-title citation_title">Predicting AI Evaluation Outcomes on Unseen Benchmarks: A Shrinkage-First Hierarchical Model and Matched-Pair Live Evaluation</h1>
+      <p class="citation_author">Rishabh Sinha</p>
+      <p class="eyebrow">Predictive AI Evaluation Competition (PAIEC), NeurIPS 2026 · Accepted poster · <time datetime="2026-12-09">December 9, 2026</time></p>
+      <ul class="slash paper-links" aria-label="Paper links">
+        <li><a href="https://rishabhsinha.dev/papers/paiec-2026/paiec-2026.pdf"><strong>Full paper (PDF, 58 pages)</strong></a></li>
+        <li><a href="https://openreview.net/forum?id=5P6t3ancaQ">OpenReview</a></li>
+        <li><a href="https://neurips.cc/virtual/2026/loc/sydney/183166">NeurIPS</a></li>
+        <li><a href="https://github.com/rishabhsinha17/brier-rabbit-paiec/releases/tag/paper51-camera-ready-2026-11-24">Code &amp; artifacts</a></li>
+      </ul>
+    </header>
+    <section class="prose" aria-labelledby="abstract">
+      <h2 id="abstract">Abstract</h2>
+      <p>We predict whether an AI system solves an item of a benchmark absent from training, after 0 to 31 revealed labels of the same system on that benchmark, scored by the Brier area under the learning curve (ALC). Our predictor is a small hierarchical logistic model with transferred subject ability, refit at every checkpoint by a damped-Newton Laplace approximation with probit-moderated predictions, plus three components decided on public data: rescaled attribute-predicted abilities, cavity-corrected pooling of other systems' labels on the same item, and pooling of pair effects by model name and harness.</p>
+      <p>On leave-one-benchmark-out replays it lowers Brier ALC by 10.6 ± 1.7 × 10⁻³ against a smoothed mean, 1.24 ± 0.22 × 10⁻³ of it from the three components.</p>
+      <p>The platform is deterministic per (system, benchmark) pair under the default acquisition rule, so we analyse formative feedback as a matched-pair experiment with null-calibrated standard errors, hashed pre-registration with disclosed amendments, a pair holdout and other teams' public logs as connector arms. Effects below about 0.002 ALC are hard to resolve live, so public data decide most settings. Under the tested conditional-IID scenarios, predicted against observed arm contrasts favour faster level adaptation but do not identify the hidden pool. An adaptive allocation explores the level under a pre-registered frequentist switch rule with disclosed amendments that never adopted a worse arm in the tested simulations. We also correct a replay bias that understated item pooling by about a third (−0.21 ± 0.11 × 10⁻³) and report twenty negative results.</p>
+      <p>At the final look the wider level prior (W20) passed every switch item against our reference (all pairs −1.7 ± 1.0 × 10⁻³; confirmatory fresh pairs −6.0 ± 4.0 × 10⁻³, z = −1.49), so the final submission is W20's level block with the three components. The fresh-pair estimate does not independently establish superiority. Its selected run scored 0.190 formative Brier ALC on one draw of 9 pairs. This revision clarifies sampling assumptions, checks two code corrections and discloses an unresolved data-inventory mismatch (Appendices E, J and K).</p>
+    </section>
+  </article>
+</main>
+<footer class="site-footer">
+  <a href="/#research">All research</a>
+  <a href="https://scholar.google.com/citations?user=xKEmxtwAAAAJ" rel="me">Google Scholar</a>
+</footer>
+</body>
+</html>

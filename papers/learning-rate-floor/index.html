@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>A Nonzero Final Learning Rate Floor Improves Transfer of Agent-Discovered Schedule Tweaks</title>
+<meta name="description" content="I tested a learning-rate floor of 5% of the peak in five-minute training runs. Across five seeds, mean validation bits per byte fell from 1.091039 to 1.090162. The gain held at depth 10. Warmup alone did not improve the baseline.">
+<meta name="citation_title" content="A Nonzero Final Learning Rate Floor Improves Transfer of Agent-Discovered Schedule Tweaks">
+<meta name="citation_author" content="Rishabh Sinha">
+<meta name="citation_publication_date" content="2026/12/30">
+<meta name="citation_abstract_html_url" content="https://rishabhsinha.dev/papers/learning-rate-floor/">
+<meta name="citation_pdf_url" content="https://rishabhsinha.dev/papers/learning-rate-floor/learning-rate-floor.pdf">
+<link rel="canonical" href="https://rishabhsinha.dev/papers/learning-rate-floor/">
+<link rel="alternate" type="application/pdf" href="https://rishabhsinha.dev/papers/learning-rate-floor/learning-rate-floor.pdf">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A Nonzero Final Learning Rate Floor Improves Transfer of Agent-Discovered Schedule Tweaks">
+<meta property="og:description" content="I tested a learning-rate floor of 5% of the peak in five-minute training runs. Across five seeds, mean validation bits per byte fell from 1.091039 to 1.090162. The gain held at depth 10. Warmup alone did not improve the baseline.">
+<meta property="og:url" content="https://rishabhsinha.dev/papers/learning-rate-floor/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&amp;family=Source+Serif+4:opsz,wght@8..60,600&amp;display=swap">
+<link rel="stylesheet" href="/writing/writing.css">
+<style>
+  .post-title { font-size: clamp(1.625rem, 4vw, 2.125rem); overflow-wrap: anywhere; }
+  .citation_author { margin: .65rem 0 .2rem; font-size: 1.125rem; }
+  .paper-links { margin-top: .7rem; font-size: 1rem; }
+  .prose, .prose h2 { margin-top: 1.35rem; }
+  .prose p { margin-top: .65rem; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "A Nonzero Final Learning Rate Floor Improves Transfer of Agent-Discovered Schedule Tweaks",
+  "url": "https://rishabhsinha.dev/papers/learning-rate-floor/",
+  "author": {
+    "@type": "Person",
+    "name": "Rishabh Sinha",
+    "url": "https://rishabhsinha.dev/"
+  },
+  "datePublished": "2026-12-30",
+  "inLanguage": "en",
+  "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://rishabhsinha.dev/papers/learning-rate-floor/learning-rate-floor.pdf",
+    "encodingFormat": "application/pdf"
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+  <a class="home" href="/">Rishabh Sinha</a>
+  <nav aria-label="Site"><ul class="slash"><li><a href="/#research">Research</a></li><li><a href="/writing/">Writing</a></li></ul></nav>
+</header>
+<main id="main-content">
+  <article class="post">
+    <header>
+      <h1 class="post-title citation_title">A Nonzero Final Learning Rate Floor Improves Transfer of Agent-Discovered Schedule Tweaks</h1>
+      <p class="citation_author">Rishabh Sinha</p>
+      <p class="eyebrow">Preprint · <time datetime="2026-12-30">December 30, 2026</time></p>
+      <ul class="slash paper-links" aria-label="Paper links">
+        <li><a href="https://rishabhsinha.dev/papers/learning-rate-floor/learning-rate-floor.pdf"><strong>Full paper (PDF, 9 pages)</strong></a></li>
+      </ul>
+    </header>
+    <section class="prose" aria-labelledby="abstract">
+      <h2 id="abstract">Abstract</h2>
+      <p>Autonomous research loops can rapidly discover promising training modifications in small-scale proxy settings, but it remains unclear which of these gains survive controlled validation beyond the original discovery harness. This work studies that question in a fixed-budget single-GPU language-model pretraining setup based on an AutoResearch-style workflow, where only the training script is modified and evaluation remains fixed.</p>
+      <p>An initial discovery run suggested that a combination of linear warmup and a nonzero final learning-rate floor improved validation bits per byte under a five-minute training budget. However, controlled ablations showed that the robust component was not warmup, but the nonzero final learning-rate floor.</p>
+      <p>Across five seeds in the base setup, setting <code>FINAL_LR_FRAC = 0.05</code> improved mean validation bits per byte from 1.091039 to 1.090162. A nearby transfer check at depth 10 preserved the effect, improving mean validation bits per byte from 1.120089 to 1.118519 across five seeds. These results show that agent-discovered proxy wins should be decomposed into clean components before being trusted, and they identify a nonzero final learning-rate floor as a transferable schedule motif in this fixed-budget single-GPU pretraining harness.</p>
+    </section>
+  </article>
+</main>
+<footer class="site-footer">
+  <a href="/#research">All research</a>
+  <a href="https://scholar.google.com/citations?user=xKEmxtwAAAAJ" rel="me">Google Scholar</a>
+</footer>
+</body>
+</html>
