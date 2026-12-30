@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>SuperRed: AI Red-Teaming and Security Benchmarking with a Fine-grained Threat Model</title>
+<meta name="description" content="SuperRed compares AI security evaluations across different threat models. Accepted at the International Conference on Learning Representations (ICLR 2027).">
+<meta name="citation_title" content="SuperRed: AI Red-Teaming and Security Benchmarking with a Fine-grained Threat Model">
+<meta name="citation_author" content="Simon Sure">
+<meta name="citation_author" content="Sarthak Munshi">
+<meta name="citation_author" content="Rishabh Sinha">
+<meta name="citation_author" content="Zhun Wang">
+<meta name="citation_author" content="Dawn Song">
+<meta name="citation_publication_date" content="2027">
+<meta name="citation_conference_title" content="International Conference on Learning Representations (ICLR)">
+<meta name="citation_abstract_html_url" content="https://rishabhsinha.dev/papers/superred/">
+<link rel="canonical" href="https://rishabhsinha.dev/papers/superred/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SuperRed: AI Red-Teaming and Security Benchmarking with a Fine-grained Threat Model">
+<meta property="og:description" content="SuperRed compares AI security evaluations across different threat models. Accepted at the International Conference on Learning Representations (ICLR 2027).">
+<meta property="og:url" content="https://rishabhsinha.dev/papers/superred/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&amp;family=Source+Serif+4:opsz,wght@8..60,600&amp;display=swap">
+<link rel="stylesheet" href="/writing/writing.css">
+<style>
+  .post-title { font-size: clamp(1.625rem, 4vw, 2.125rem); overflow-wrap: anywhere; }
+  .citation_author { margin: .65rem 0 .2rem; font-size: 1.125rem; }
+  .paper-links { margin-top: .7rem; font-size: 1rem; }
+  .prose, .prose h2 { margin-top: 1.35rem; }
+  .prose p { margin-top: .65rem; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "SuperRed: AI Red-Teaming and Security Benchmarking with a Fine-grained Threat Model",
+  "url": "https://rishabhsinha.dev/papers/superred/",
+  "sameAs": "https://openreview.net/forum?id=h7jjGRtosD",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Simon Sure"
+    },
+    {
+      "@type": "Person",
+      "name": "Sarthak Munshi"
+    },
+    {
+      "@type": "Person",
+      "name": "Rishabh Sinha"
+    },
+    {
+      "@type": "Person",
+      "name": "Zhun Wang"
+    },
+    {
+      "@type": "Person",
+      "name": "Dawn Song"
+    }
+  ],
+  "inLanguage": "en",
+  "publicationStatus": "Accepted",
+  "isPartOf": {
+    "@type": "CreativeWork",
+    "name": "International Conference on Learning Representations (ICLR 2027)"
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+  <a class="home" href="/">Rishabh Sinha</a>
+  <nav aria-label="Site"><ul class="slash"><li><a href="/#research">Research</a></li><li><a href="/writing/">Writing</a></li></ul></nav>
+</header>
+<main id="main-content">
+  <article class="post">
+    <header>
+      <h1 class="post-title citation_title">SuperRed: AI Red-Teaming and Security Benchmarking with a Fine-grained Threat Model</h1>
+      <p class="citation_author">Simon Sure, Sarthak Munshi, Rishabh Sinha, Zhun Wang, Dawn Song</p>
+      <p class="eyebrow">Accepted at the International Conference on Learning Representations (ICLR 2027)</p>
+      <ul class="slash paper-links" aria-label="Paper links">
+        <li><a href="https://openreview.net/pdf?id=h7jjGRtosD"><strong>Review version (PDF)</strong></a></li>
+        <li><a href="https://openreview.net/forum?id=h7jjGRtosD">OpenReview</a></li>
+        <li><a href="https://openreview.net/forum?id=h7jjGRtosD&amp;noteId=0RPKJh5QCF">Acceptance decision</a></li>
+      </ul>
+    </header>
+    <section class="prose" aria-labelledby="abstract">
+      <h2 id="abstract">Abstract</h2>
+      <p>Current AI red-teaming evaluations are fragmented across standalone attacks and benchmarks with different threat models, making reported attack success rates (ASRs) difficult to compare and reproduce. For the same attack strategy or benchmark, changing the attacker model and access scope moves ASR from 2.7% to 67.0%.</p>
+      <p>We propose the open-source framework SuperRed for modularized AI red-teaming and security evaluation. SuperRed explicitly specifies and enforces attacker capabilities, including access, feedback, model, and budget, under a common execution model. Attackers, targets, and benchmarks are interchangeable modules, enabling compatible combinations to be evaluated without strategy-specific integration.</p>
+      <p>Using SuperRed, we evaluate compatible combinations of 11 attack strategies, 6 benchmarks, 13 attacker models, and 11 access scopes, using approximately USD 130,000 of inference across chatbot and agent targets. Open-weight models are the strongest tested jailbreak attackers and strong against agent targets (Claude Code). Observing target trajectories provides the largest access advantage; together with judge feedback, it raises AgentDojo ASR from 15.2% to 58.9%. Increasing attacker budget shows sharply diminishing returns after USD 0.19 per jailbreak task and USD 0.25 to USD 0.57 per agent task.</p>
+      <p>These results show that attack success is conditional on the threat model and should be reported and compared accordingly, and that a poorly resourced attacker with an open-weight model already attacks close to the ceiling of current strategies.</p>
+    </section>
+  </article>
+</main>
+<footer class="site-footer">
+  <a href="/#research">All research</a>
+  <a href="https://scholar.google.com/citations?user=xKEmxtwAAAAJ" rel="me">Google Scholar</a>
+</footer>
+</body>
+</html>
