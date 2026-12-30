@@ -5,22 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>Rishabh Sinha</title>
-<meta name="description" content="Rishabh Sinha, software engineer at Google working on Gemini serving. Collaborator and core contributor on kvcached; research on monitoring tool-using agents.">
+<meta name="description" content="Rishabh Sinha, software engineer at Google working on Gemini agents and inference. Research on AI evaluation at ICLR 2027 and NeurIPS 2026.">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141414">
 <meta property="og:title" content="Rishabh Sinha">
-<meta property="og:description" content="Software engineer at Google on Gemini serving. Collaborator and core contributor on kvcached. Agents in the Wild @ NeurIPS 2026.">
+<meta property="og:description" content="Gemini agents and inference at Google. SuperRed at ICLR 2027, two NeurIPS 2026 posters and open-source work on KV caching.">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://rishabhsinha.dev/">
 <meta property="og:site_name" content="Rishabh Sinha">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://rishabhsinha.dev/og-image.png">
+<meta property="og:image" content="https://rishabhsinha.dev/og-image.png?v=20261230">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Rishabh Sinha, software engineer at Google on Gemini serving.">
+<meta property="og:image:alt" content="Rishabh Sinha, software engineer at Google and coauthor of SuperRed, accepted at ICLR 2027.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://rishabhsinha.dev/og-image.png">
+<meta name="twitter:image" content="https://rishabhsinha.dev/og-image.png?v=20261230">
 <link rel="canonical" href="https://rishabhsinha.dev/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
@@ -42,11 +42,10 @@
     "email": "mailto:rsinha17@terpmail.umd.edu",
     "homeLocation": { "@type": "Place", "name": "Santa Clara, California" },
     "alumniOf": [
-      { "@type": "CollegeOrUniversity", "name": "University of California, Berkeley" },
       { "@type": "CollegeOrUniversity", "name": "University of Maryland, College Park" }
     ],
     "worksFor": { "@type": "Organization", "name": "Google", "url": "https://about.google/" },
-    "knowsAbout": ["LLM inference", "KV-cache systems", "Machine learning systems", "AI agents"],
+    "knowsAbout": ["LLM inference", "KV-cache systems", "AI agents", "Model evaluation"],
     "sameAs": [
       "https://github.com/rishabhsinha17",
       "https://www.linkedin.com/in/rishabhsinha17",
@@ -74,7 +73,7 @@
   --fs-md: 1.0625rem;
   --fs-lg: 1.375rem;
   --fs-xl: 2.25rem;
-  --left: 5.5rem;
+  --left: 6rem;
   --gap: 1.25rem;
   --gutter-l: max(16px, env(safe-area-inset-left, 0px));
   --gutter-r: max(16px, env(safe-area-inset-right, 0px));
@@ -123,7 +122,7 @@ strong { font-weight: 600; }
 
 /* bio block */
 .bio h1 { font: 600 var(--fs-xl)/1.15 var(--serif); letter-spacing: -0.01em; }
-.bio p { margin-top: 0.9rem; max-width: 65ch; font-size: var(--fs-md); line-height: 1.6; }
+.bio p { overflow-wrap: anywhere; margin-top: 0.9rem; max-width: 65ch; font-size: var(--fs-md); line-height: 1.6; }
 .slash { margin-top: 1.1rem; display: flex; flex-wrap: wrap; gap: 0.25rem 0; font-size: var(--fs-md); }
 .slash li:not(:last-child)::after { content: "/"; color: var(--meta); margin: 0 0.55em; }
 .toc { margin-top: 0.6rem; display: flex; flex-wrap: wrap; gap: 0.2rem 0; font-size: var(--fs-sm); color: var(--meta); }
@@ -152,11 +151,27 @@ section { margin-top: 3rem; scroll-margin-top: 1rem; }
 .b .ln { margin-top: 0.15rem; }
 .b .mt { margin-top: 0.15rem; color: var(--meta); }
 .b .mt em { color: var(--ink); }
-.b .lk { margin-top: 0.15rem; font-size: var(--fs-sm); }
-.b .lk a + a::before { content: "/"; color: var(--meta); margin: 0 0.5em; display: inline-block; }
+.b .lk { display: flex; flex-wrap: wrap; gap: 0.1rem 0.95rem; margin-top: 0.35rem; font-size: var(--fs-sm); }
 .tldr { margin-top: 0.45rem; }
-.tldr b { font-weight: 600; margin-right: 0.35em; }
 
+/* Entry links and optional detail */
+.list > li[id] { scroll-margin-top: 1rem; }
+.b .lk a { white-space: nowrap; }
+details { margin-top: 0.5rem; font-size: var(--fs-sm); }
+summary { color: var(--link); cursor: pointer; width: fit-content; }
+summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+summary:hover { color: var(--link-hover); }
+details .prs { margin-top: 0.25rem; }
+.writing-group { margin-top: 1.35rem; font: 600 var(--fs-md)/1.4 var(--sans); }
+.writing-group + .list { margin-top: 0.3rem; }
+.writing-head, .footer-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 1rem; }
+.writing-head a { font-size: var(--fs-sm); }
+.skip { position: absolute; top: -8rem; }
+.skip:focus { top: 0.5rem; background: var(--bg); }
+@media (max-width: 34rem) {
+  .toc { row-gap: 0.25rem; }
+  .toc li:not(:last-child)::after { margin-inline: 0.4em; }
+}
 /* compact entries: credits, education */
 .e.thin { padding-top: 0.45rem; padding-bottom: 0.45rem; }
 .e.thin .m { padding-top: 0.1rem; }
@@ -210,16 +225,18 @@ footer { margin-top: 3rem; padding: 1rem 1rem 0; border-top: 1px solid var(--rul
 }
 </style>
 </head>
-<body>
+<body id="top">
 <div class="page">
+<a class="skip" href="#research">Skip to research</a>
 <header class="bio">
   <h1>Rishabh Sinha</h1>
-  <p>I&rsquo;m a software engineer at Google in Sunnyvale, working on Gemini serving. Before Google I was at AWS, building multi-agent orchestration on Bedrock AgentCore. I work on LLM inference and KV-cache systems and on evaluating AI agents. I&rsquo;m a <a href="https://github.com/kubernetes-sigs/inference-perf/pull/1024">reviewer for Kubernetes SIGs&rsquo; inference-perf</a>. On <a href="https://github.com/ovg-project/kvcached">kvcached</a> I&rsquo;m a Collaborator with triage access and was named a core contributor in the <a href="https://github.com/ovg-project/kvcached/releases/tag/v0.1.6">v0.1.6 release notes</a>; IBM Research credits me in the <a href="https://arxiv.org/abs/2603.06588">vLLM Hook v1 technical report</a>. I&rsquo;ve also merged fixes in the <a href="https://github.com/vllm-project">vLLM project</a>, <a href="https://github.com/ai-dynamo/nixl">NVIDIA Dynamo NIXL</a>, <a href="https://github.com/kvcache-ai/Mooncake">Mooncake</a> and <a href="https://github.com/sgl-project/sglang">SGLang</a>.</p>
-  <ul class="slash" aria-label="Links">
-    <li><a href="mailto:rsinha17@terpmail.umd.edu">Email</a></li>
-    <li><a href="https://scholar.google.com/citations?user=xKEmxtwAAAAJ">Scholar</a></li>
-    <li><a href="https://github.com/rishabhsinha17">GitHub</a></li>
-    <li><a href="https://www.linkedin.com/in/rishabhsinha17">LinkedIn</a></li>
+  <p>I’m a software engineer at Google in Sunnyvale, working on the agent harness for Gemini in Chat and on LLM inference. Before Google, I built a multi-agent system on AWS Bedrock AgentCore.</p>
+  <p>I study <a href="#aiwild">whether an agent’s internal state predicts its next tool call</a>. I coauthored <a href="/papers/superred/">SuperRed</a> (ICLR 2027). I’m a <a href="#kvcached">kvcached</a> collaborator and a reviewer for <a href="#inference-perf">kubernetes-sigs/inference-perf</a>.</p>
+  <ul class="slash" aria-label="Contact and profiles">
+    <li><a href="mailto:rsinha17@terpmail.umd.edu" aria-label="Email Rishabh Sinha">Email</a></li>
+    <li><a href="https://scholar.google.com/citations?user=xKEmxtwAAAAJ" rel="me">Scholar</a></li>
+    <li><a href="https://github.com/rishabhsinha17" rel="me">GitHub</a></li>
+    <li><a href="https://www.linkedin.com/in/rishabhsinha17" rel="me">LinkedIn</a></li>
   </ul>
   <nav aria-label="Contents">
     <ul class="toc">
@@ -227,6 +244,7 @@ footer { margin-top: 3rem; padding: 1rem 1rem 0; border-top: 1px solid var(--rul
       <li><a href="#open-source">Open source</a></li>
       <li><a href="#work">Work</a></li>
       <li><a href="#writing">Writing</a></li>
+      <li><a href="#education">Education</a></li>
     </ul>
   </nav>
 </header>
@@ -236,14 +254,24 @@ footer { margin-top: 3rem; padding: 1rem 1rem 0; border-top: 1px solid var(--rul
 <section id="research" aria-labelledby="research-h">
   <h2 class="sec-h" id="research-h">Research</h2>
   <ol class="list">
-    <li class="e hl">
+    <li class="e hl" id="superred">
+      <div class="m"><span>2027</span><span class="tag">paper</span></div>
+      <div class="b">
+        <h3><a href="/papers/superred/">SuperRed: AI Red-Teaming and Security Benchmarking with a Fine-grained Threat Model</a></h3>
+        <p class="ln">Simon Sure, Sarthak Munshi, <strong>Rishabh Sinha</strong>, Zhun Wang, Dawn Song</p>
+        <p class="mt">Accepted at <em>ICLR 2027</em></p>
+        <p class="lk"><a href="https://openreview.net/pdf?id=h7jjGRtosD">paper (PDF)</a><a href="https://openreview.net/forum?id=h7jjGRtosD">OpenReview</a><a href="https://openreview.net/forum?id=h7jjGRtosD&amp;noteId=0RPKJh5QCF">decision</a><a href="https://superred.simonsure.com/">project</a><a href="https://github.com/sunblaze-ucb/superred">source</a></p>
+        <p class="tldr">We built SuperRed to compare threat models. On AgentDojo, attack success rose from 15.2% to 58.9% once the attacker could observe the target’s actions and get feedback from the judge. We used SuperRed to test 11 attack strategies across six benchmarks with 13 attacker models and 11 access scopes.</p>
+      </div>
+    </li>
+    <li class="e" id="aiwild">
       <div class="m"><span>2026</span><span class="tag">paper</span></div>
       <div class="b">
         <h3><a href="https://arxiv.org/abs/2610.37679">Exposure Is Not Commitment: Double-Stratified Evaluation of Latent Monitors for Tool-Using Agents</a></h3>
         <p class="ln"><strong>Rishabh Sinha</strong> (sole author)</p>
         <p class="mt"><em>AIWILD (Agents in the Wild), NeurIPS 2026 workshop</em> &middot; Accepted poster</p>
         <p class="lk"><a href="https://openreview.net/forum?id=dSY5sYX014">OpenReview</a><a href="https://arxiv.org/abs/2610.37679">arXiv 2610.37679</a><a href="https://github.com/rishabhsinha17/latent-state-auditing">code &amp; artifacts</a></p>
-        <p class="tldr"><b>TL;DR</b>Separates exposure to an injection from commitment to act on it, in both the evaluation and the training population. Probes trained on the naive contrast mostly learn exposure; retrained on exposed cases only, they predict the agent&rsquo;s own unsafe tool call up to two steps early, with commitment AUROC 0.85 to 0.91 across three models.</p>
+        <p class="tldr">A monitor can learn that an agent saw a malicious instruction without learning whether it will follow it. I trained probes on exposed cases alone. Across three models, they predicted unsafe tool calls up to two steps ahead with AUROC scores of 0.85 to 0.91.</p>
       </div>
     </li>
     <li class="e" id="paiec">
@@ -253,17 +281,7 @@ footer { margin-top: 3rem; padding: 1rem 1rem 0; border-top: 1px solid var(--rul
         <p class="ln"><strong>Rishabh Sinha</strong> (sole author)</p>
         <p class="mt"><em>Predictive AI Evaluation Competition (PAIEC), NeurIPS 2026</em> &middot; Poster &middot; Published <time datetime="2026-12-09">December 9, 2026</time></p>
         <p class="lk"><a href="/papers/paiec-2026/paiec-2026.pdf">paper (PDF)</a><a href="https://openreview.net/forum?id=5P6t3ancaQ">OpenReview</a><a href="https://neurips.cc/virtual/2026/loc/sydney/183166">NeurIPS</a><a href="https://github.com/rishabhsinha17/brier-rabbit-paiec/releases/tag/paper51-camera-ready-2026-11-24">code &amp; artifacts</a></p>
-        <p class="tldr"><b>TL;DR</b>I held out one benchmark at a time and predicted which questions each AI system would answer correctly. With up to 31 outcomes revealed per system on the new benchmark, my hierarchical model reduced Brier ALC by 0.0106&nbsp;&plusmn;&nbsp;0.0017 compared with a smoothed mean.</p>
-      </div>
-    </li>
-    <li class="e">
-      <div class="m"><span>2027</span><span class="tag">paper</span></div>
-      <div class="b">
-        <h3><a href="/papers/superred/">SuperRed: AI Red-Teaming and Security Benchmarking with a Fine-grained Threat Model</a></h3>
-        <p class="ln">Simon Sure, Sarthak Munshi, <strong>Rishabh Sinha</strong>, Zhun Wang, Dawn Song</p>
-        <p class="mt">Accepted at <em>ICLR 2027</em></p>
-        <p class="lk"><a href="https://openreview.net/forum?id=h7jjGRtosD">OpenReview</a><a href="https://openreview.net/forum?id=h7jjGRtosD&amp;noteId=0RPKJh5QCF">decision</a><a href="https://superred.simonsure.com/">project</a><a href="https://github.com/RoldSI/superred">source</a></p>
-        <p class="tldr"><b>TL;DR</b>A composable framework that separates attackers, systems under test, security claims and controllers, so adversary trust boundaries are explicit, enforced and sweepable across experiments; 35 modules at launch.</p>
+        <p class="tldr">I held out one benchmark at a time. Given 0 to 31 outcomes per system on the new benchmark, my hierarchical model reduced Brier ALC by 0.0106&nbsp;±&nbsp;0.0017 compared with a smoothed mean.</p>
       </div>
     </li>
     <li class="e" id="learning-rate-floor">
@@ -272,14 +290,14 @@ footer { margin-top: 3rem; padding: 1rem 1rem 0; border-top: 1px solid var(--rul
         <h3><a href="/papers/learning-rate-floor/">A Nonzero Final Learning Rate Floor Improves Transfer of Agent-Discovered Schedule Tweaks</a></h3>
         <p class="ln"><strong>Rishabh Sinha</strong> (sole author)</p>
         <p class="mt">Preprint &middot; <time datetime="2026-12-30">December 30, 2026</time></p>
-        <p class="lk"><a href="/papers/learning-rate-floor/learning-rate-floor.pdf">paper (PDF)</a></p>
+        <p class="lk"><a href="/papers/learning-rate-floor/learning-rate-floor.pdf">paper (PDF)</a><a href="https://github.com/rishabhsinha17/autoresearch/tree/ablation/final-lr-floor">ablation code</a></p>
         <p class="tldr"><b>TL;DR</b>I tested a learning-rate floor of 5% of the peak in five-minute training runs. Across five seeds, mean validation bits per byte fell from 1.091039 to 1.090162. The gain held at depth 10. Warmup alone did not improve the baseline.</p>
       </div>
     </li>
     <li class="e thin">
       <div class="m"><span>2026</span><span class="tag">credit</span></div>
       <div class="b">
-        <p><strong>Credits</strong> &middot; <a href="https://arxiv.org/abs/2603.06588">vLLM Hook v1 technical report</a> (IBM Research, arXiv 2603.06588), credited as a community contributor for the tool-call risk analyzer (<a href="https://github.com/IBM/vLLM-Hook/pull/41">vLLM-Hook #41</a>).</p>
+        <p><a href="https://arxiv.org/abs/2603.06588">vLLM Hook v1 technical report</a> (IBM Research, arXiv 2603.06588). IBM credits me as a community contributor for the tool-call risk analyzer (<a href="https://github.com/IBM/vLLM-Hook/pull/41">vLLM-Hook #41</a>).</p>
       </div>
     </li>
   </ol>
@@ -288,108 +306,153 @@ footer { margin-top: 3rem; padding: 1rem 1rem 0; border-top: 1px solid var(--rul
 <!-- Open source: one entry per project; left column = year + status tag -->
 <section id="open-source" aria-labelledby="oss-h">
   <h2 class="sec-h" id="oss-h">Open source</h2>
-  <p class="sec-note">One entry per project: my status there, then the pull requests that matter. Each project name links to my merged pull requests in it.</p>
+  <p class="sec-note">Project names link to my merged pull requests. Dates refer to merges.</p>
   <ol class="list">
-    <li class="e hl">
+    <li class="e hl" id="kvcached">
       <div class="m"><span>2026</span><span class="tag">collaborator</span></div>
       <div class="b">
-        <h3><a href="https://github.com/ovg-project/kvcached/pulls?q=is%3Apr+author%3Arishabhsinha17+is%3Amerged">kvcached</a> <span class="d">elastic KV-cache sharing across co-located LLMs through GPU virtual memory, for vLLM and SGLang</span></h3>
-        <p class="ln"><strong>Collaborator (triage) and core contributor.</strong> Triage access on the repo; one of the two core contributors named in the <a href="https://github.com/ovg-project/kvcached/releases/tag/v0.1.6">v0.1.6 release notes</a> (Oct 2026); I review other contributors&rsquo; pull requests.</p>
-        <p class="lk"><a href="https://github.com/ovg-project/kvcached/releases/tag/v0.1.6">v0.1.6 release notes</a><a href="https://github.com/ovg-project/kvcached">repo</a></p>
-        <ul class="prs" aria-label="Key kvcached pull requests">
-          <li><a class="n" href="https://github.com/ovg-project/kvcached/pull/478">#478</a><span class="t">Lifecycle readiness and failure propagation for KVCacheManager: allocator start-up failures surface as explicit states (initializing, ready, degraded, failed) instead of dying silently in a background thread.</span><time class="mo" datetime="2026-10">Oct 2026</time></li>
-          <li><a class="n" href="https://github.com/ovg-project/kvcached/pull/578">#578</a><span class="t">SGLang under tensor parallelism: every rank admits and evicts from one agreed KV budget, so per-rank pools stop disagreeing about free capacity.</span><time class="mo" datetime="2026-10">Oct 2026</time></li>
-          <li><a class="n" href="https://github.com/ovg-project/kvcached/pull/554">#554</a><span class="t">SGLang hybrid models (attention + Mamba pools): prefill batches the pools cannot back are retried instead of crashing the server.</span><time class="mo" datetime="2026-10">Oct 2026</time></li>
-          <li><a class="n" href="https://github.com/ovg-project/kvcached/pull/433">#433</a><span class="t">fp8 per-token-head KV quantization under kvcached, with output identical to vLLM without kvcached.</span><time class="mo" datetime="2026-08">Aug 2026</time></li>
-          <li><a class="n" href="https://github.com/ovg-project/kvcached/pull/430">#430</a><span class="t">Roll back partial allocations when a page allocation fails midway, instead of leaking blocks.</span><time class="mo" datetime="2026-08">Aug 2026</time></li>
-          <li><a class="n" href="https://github.com/ovg-project/kvcached/pull/482">#482</a><span class="t">Release the shared-memory segment when vLLM&rsquo;s engine shuts down on SIGTERM.</span><time class="mo" datetime="2026-09">Sep 2026</time></li>
+        <h3><a href="https://github.com/ovg-project/kvcached/pulls?q=is%3Apr+author%3Arishabhsinha17+is%3Amerged">kvcached</a> <span class="d">GPU memory sharing for vLLM and SGLang</span></h3>
+        <p class="ln">I have triage access and <a href="https://github.com/ovg-project/kvcached/pulls?q=is%3Apr+reviewed-by%3Arishabhsinha17+-author%3Arishabhsinha17">review pull requests</a>. The <a href="https://github.com/ovg-project/kvcached/releases/tag/v0.1.6">v0.1.6 release notes</a> named me one of two core contributors.</p>
+        <ul class="prs" aria-label="Selected kvcached pull requests">
+          <li><a class="n" href="https://github.com/ovg-project/kvcached/pull/578">#578</a><span class="t">Gave all SGLang tensor-parallel ranks a shared KV cache budget for admission and eviction.</span><time class="mo" datetime="2026-10">Oct 2026</time></li>
+          <li><a class="n" href="https://github.com/ovg-project/kvcached/pull/554">#554</a><span class="t">Added retries for prefill batches that exceed the capacity of the attention or Mamba pool.</span><time class="mo" datetime="2026-10">Oct 2026</time></li>
+          <li><a class="n" href="https://github.com/ovg-project/kvcached/pull/478">#478</a><span class="t">Exposed allocator startup failures to callers of KVCacheManager.</span><time class="mo" datetime="2026-10">Oct 2026</time></li>
+          <li><a class="n" href="https://github.com/ovg-project/kvcached/pull/433">#433</a><span class="t">Added FP8 KV cache quantization per token and head, matching vLLM’s output.</span><time class="mo" datetime="2026-08">Aug 2026</time></li>
+          <li><a class="n" href="https://github.com/ovg-project/kvcached/pull/430">#430</a><span class="t">Rolled back partial page allocations on failure so the next request can reuse the blocks.</span><time class="mo" datetime="2026-08">Aug 2026</time></li>
         </ul>
-      </div>
-    </li>
-
-    <li class="e">
-      <div class="m"><span>2026</span><span class="tag">contributor</span></div>
-      <div class="b">
-        <h3><a href="https://github.com/ai-dynamo/nixl/pulls?q=is%3Apr+author%3Arishabhsinha17+is%3Amerged">NVIDIA Dynamo NIXL</a> <span class="d">transfer library for disaggregated inference</span></h3>
-        <ul class="prs" aria-label="Key NIXL pull requests">
-          <li><a class="n" href="https://github.com/ai-dynamo/nixl/pull/2252">#2252</a><span class="t">The POSIX backend refuses to release a transfer that still has I/O in flight, fixing a use-after-free in the completion callback.</span><time class="mo" datetime="2026-11">Nov 2026</time></li>
+        <details>
+          <summary>Five more merged changes</summary>
+        <ul class="prs" aria-label="Other kvcached pull requests">
+          <li><a class="n" href="https://github.com/ovg-project/kvcached/pull/809">#809</a><span class="t">Updated the coordinator docs to explain which resident bytes count toward the memory budget.</span><time class="mo" datetime="2026-12">Dec 2026</time></li>
+          <li><a class="n" href="https://github.com/ovg-project/kvcached/pull/612">#612</a><span class="t">Kept local multi-GPU tests on the devices the parent process assigned.</span><time class="mo" datetime="2026-12">Dec 2026</time></li>
+          <li><a class="n" href="https://github.com/ovg-project/kvcached/pull/622">#622</a><span class="t">Added an end-to-end test for two instances competing for memory at different priorities.</span><time class="mo" datetime="2026-12">Dec 2026</time></li>
+          <li><a class="n" href="https://github.com/ovg-project/kvcached/pull/654">#654</a><span class="t">Pinned the Daytona SDK to restore the weekly GPU performance run.</span><time class="mo" datetime="2026-12">Dec 2026</time></li>
+          <li><a class="n" href="https://github.com/ovg-project/kvcached/pull/482">#482</a><span class="t">Freed the shared memory segment on vLLM engine shutdown via SIGTERM.</span><time class="mo" datetime="2026-09">Sep 2026</time></li>
         </ul>
+        </details>
       </div>
     </li>
 
-    <li class="e">
-      <div class="m"><span>2026</span><span class="tag">contributor</span></div>
-      <div class="b">
-        <h3><a href="https://github.com/kvcache-ai/Mooncake/pulls?q=is%3Apr+author%3Arishabhsinha17+is%3Amerged">Mooncake</a> <span class="d">KV-cache transfer engine for disaggregated serving</span></h3>
-        <ul class="prs" aria-label="Key Mooncake pull requests">
-          <li><a class="n" href="https://github.com/kvcache-ai/Mooncake/pull/3846">#3846</a><span class="t">Fixed an RDMA endpoint memory leak in the transfer engine that the nightly LeakSanitizer run caught.</span><time class="mo" datetime="2026-09">Sep 2026</time></li>
-          <li><span class="n">series</span><span class="t">A series moving the master-service test monolith onto a typed scenario DSL: <a href="https://github.com/kvcache-ai/Mooncake/pull/3656">#3656</a>, <a href="https://github.com/kvcache-ai/Mooncake/pull/3702">#3702</a>, <a href="https://github.com/kvcache-ai/Mooncake/pull/3847">#3847</a>, <a href="https://github.com/kvcache-ai/Mooncake/pull/3927">#3927</a>.</span><time class="mo" datetime="2026-08">Aug&ndash;Sep 2026</time></li>
-        </ul>
-      </div>
-    </li>
-
-    <li class="e">
-      <div class="m"><span>2026</span><span class="tag">contributor</span></div>
-      <div class="b">
-        <h3><a href="https://github.com/IBM/vLLM-Hook/pulls?q=is%3Apr+author%3Arishabhsinha17+is%3Amerged">IBM vLLM Hook</a> <span class="d">vLLM plug-in for reading and steering model internals at serving time</span></h3>
-        <p class="ln">Credited as a community contributor in the <a href="https://arxiv.org/abs/2603.06588">vLLM Hook v1 technical report</a> (IBM Research).</p>
-        <ul class="prs" aria-label="Key vLLM Hook pull requests">
-          <li><a class="n" href="https://github.com/IBM/vLLM-Hook/pull/41">#41</a><span class="t">Tool-call risk analyzer, an activation probe that scores each agent step before the model acts.</span><time class="mo" datetime="2026-10">Oct 2026</time></li>
-        </ul>
-      </div>
-    </li>
-
-    <li class="e">
-      <div class="m"><span>2026</span><span class="tag">contributor</span></div>
-      <div class="b">
-        <h3><a href="https://github.com/fzyzcjy/torch_memory_saver/pulls?q=is%3Apr+author%3Arishabhsinha17+is%3Amerged">torch_memory_saver</a> <span class="d">CUDA memory pause and resume used by SGLang</span></h3>
-        <ul class="prs" aria-label="Key torch_memory_saver pull requests">
-          <li><a class="n" href="https://github.com/fzyzcjy/torch_memory_saver/pull/108">#108</a><span class="t">Fixed at the root a startup crash reported in SGLang (<a href="https://github.com/sgl-project/sglang/issues/36533">sglang#36533</a>) by giving the CUDA hooks an $ORIGIN-relative RPATH.</span><time class="mo" datetime="2026-09">Sep 2026</time></li>
-        </ul>
-      </div>
-    </li>
-
-    <li class="e">
-      <div class="m"><span>2026</span><span class="tag">contributor</span></div>
-      <div class="b">
-        <h3><a href="https://github.com/search?q=is%3Apr+author%3Arishabhsinha17+is%3Amerged+org%3Avllm-project&amp;type=pullrequests">vLLM project</a> <span class="d">quantization, routing and serving components around vLLM</span></h3>
-        <ul class="prs" aria-label="Key vLLM project pull requests">
-          <li><a class="n" href="https://github.com/vllm-project/aibrix/pull/2617">#2617</a><span class="t"><span class="r">aibrix:</span> the StormService controller and PodAutoscaler read the declared spec.mode, with webhook validation of conflicting settings.</span><time class="mo" datetime="2026-09">Sep 2026</time></li>
-          <li><a class="n" href="https://github.com/vllm-project/llm-compressor/pull/3097">#3097</a><span class="t"><span class="r">llm-compressor:</span> hoisted loop invariants out of GPTQ&rsquo;s per-column quantization loop.</span><time class="mo" datetime="2026-09">Sep 2026</time></li>
-        </ul>
-        <p class="mt">Also merged code in <a href="https://github.com/vllm-project/compressed-tensors/pulls?q=is%3Apr+author%3Arishabhsinha17+is%3Amerged">compressed-tensors</a>, <a href="https://github.com/vllm-project/semantic-router/pulls?q=is%3Apr+author%3Arishabhsinha17+is%3Amerged">semantic-router</a>, <a href="https://github.com/vllm-project/guidellm/pulls?q=is%3Apr+author%3Arishabhsinha17+is%3Amerged">guidellm</a>, <a href="https://github.com/vllm-project/production-stack/pulls?q=is%3Apr+author%3Arishabhsinha17+is%3Amerged">production-stack</a> and <a href="https://github.com/vllm-project/vllm-metal/pulls?q=is%3Apr+author%3Arishabhsinha17+is%3Amerged">vllm-metal</a>.</p>
-      </div>
-    </li>
-
-    <li class="e">
-      <div class="m"><span>2026</span><span class="tag">contributor</span></div>
-      <div class="b">
-        <h3><a href="https://github.com/sgl-project/sglang/pulls?q=is%3Apr+author%3Arishabhsinha17+is%3Amerged">SGLang</a> <span class="d">LLM serving framework</span></h3>
-        <p class="ln">Wire tests for the prefill/decode is_dummy truth table on the Mooncake and NIXL transfer backends.</p>
-      </div>
-    </li>
-
-    <li class="e">
-      <div class="m"><span>2026</span><span class="tag">contributor</span></div>
-      <div class="b">
-        <h3><a href="https://github.com/tile-ai/tilelang/pulls?q=is%3Apr+author%3Arishabhsinha17+is%3Amerged">TileLang</a> <span class="d">kernel language and compiler</span></h3>
-        <p class="ln">Eager-frontend correctness fixes, and cached kernel parameters stored as JSON instead of cloudpickle.</p>
-      </div>
-    </li>
-
-    <li class="e">
-      <div class="m"><span>2026</span><span class="tag">contributor</span></div>
-      <div class="b">
-        <h3><a href="https://github.com/llm-d/llm-d/pulls?q=is%3Apr+author%3Arishabhsinha17+is%3Amerged">llm-d</a> <span class="d">Kubernetes-native distributed inference</span></h3>
-        <p class="ln">Endpoint-picker configuration schema docs.</p>
-      </div>
-    </li>
-
-    <li class="e">
+    <li class="e" id="inference-perf">
       <div class="m"><span>2026</span><span class="tag">reviewer</span></div>
       <div class="b">
         <h3><a href="https://github.com/kubernetes-sigs/inference-perf/pulls?q=is%3Apr+author%3Arishabhsinha17+is%3Amerged">kubernetes-sigs/inference-perf</a> <span class="d">inference benchmarking</span></h3>
-        <p class="ln"><strong>Reviewer (WG Serving).</strong> <a href="https://github.com/kubernetes-sigs/inference-perf/pull/1024">Appointed November 2026</a>. Docs fix pointing the comparability seed row at load.base_seed.</p>
+        <p class="ln">I’ve been a <a href="https://github.com/kubernetes-sigs/inference-perf/blob/main/OWNERS_ALIASES">reviewer</a> for this Kubernetes WG Serving project since <a href="https://github.com/kubernetes-sigs/inference-perf/pull/1024">November 2026</a>.</p>
+        <ul class="prs" aria-label="inference-perf pull requests">
+          <li><a class="n" href="https://github.com/kubernetes-sigs/inference-perf/pull/814">#814</a><span class="t">Built a converter that turns vLLM and AIPerf commands into benchmark configs using the flags for each tool’s version.</span><time class="mo" datetime="2026-11">Nov 2026</time></li>
+          <li><a class="n" href="https://github.com/kubernetes-sigs/inference-perf/pull/1126">#1126</a><span class="t">Added a nightly mutation test run across the package to catch regressions outside the files a pull request touches.</span><time class="mo" datetime="2026-12">Dec 2026</time></li>
+        </ul>
+      </div>
+    </li>
+
+    <li class="e">
+      <div class="m"><span>2026</span><span class="tag">contributor</span></div>
+      <div class="b">
+        <h3><a href="https://github.com/search?q=is%3Apr+author%3Arishabhsinha17+is%3Amerged+org%3Allm-d&amp;type=pullrequests">llm-d</a> <span class="d">distributed inference on Kubernetes</span></h3>
+        <ul class="prs" aria-label="llm-d pull requests">
+          <li><a class="n" href="https://github.com/llm-d/llm-d-router/pull/5025">#5025</a><span class="t">Added KV cache event fixtures from specific vLLM and SGLang revisions so the router can test compatibility with both engines.</span><time class="mo" datetime="2026-12">Dec 2026</time></li>
+          <li><a class="n" href="https://github.com/llm-d/llm-d/pull/2383">#2383</a><span class="t">Corrected the nesting of the saturation detector in the endpoint picker configuration docs.</span><time class="mo" datetime="2026-08">Aug 2026</time></li>
+        </ul>
+      </div>
+    </li>
+
+    <li class="e">
+      <div class="m"><span>2026</span><span class="tag">contributor</span></div>
+      <div class="b">
+        <h3><a href="https://github.com/search?q=is%3Apr+author%3Arishabhsinha17+is%3Amerged+org%3Avllm-project&amp;type=pullrequests">vLLM project</a> <span class="d">model routing and inference</span></h3>
+        <p class="ln">I’m a member of the <a href="https://github.com/vllm-project/semantic-router/blob/938dfd3bba8df8425db0d5143ab6be1972f17ea0/website/src/data/workGroups.ts#L592-L631">Evaluation &amp; Quality workgroup</a> for vLLM Semantic Router.</p>
+        <ul class="prs" aria-label="vLLM project pull requests">
+          <li><a class="n" href="https://github.com/vllm-project/semantic-router/pull/8240">#8240</a><span class="t">Added end-to-end checks for the response headers Semantic Router returns on errors.</span><time class="mo" datetime="2026-12">Dec 2026</time></li>
+          <li><a class="n" href="https://github.com/vllm-project/semantic-router/pull/3035">#3035</a><span class="t">Kept JSON schema constraints intact when Semantic Router rewrites a request.</span><time class="mo" datetime="2026-08">Aug 2026</time></li>
+          <li><a class="n" href="https://github.com/vllm-project/vllm-metal/pull/694">#694</a><span class="t">Restored prompt log probabilities in both the paged and nonpaged vLLM Metal runners.</span><time class="mo" datetime="2026-09">Sep 2026</time></li>
+          <li><a class="n" href="https://github.com/vllm-project/aibrix/pull/2617">#2617</a><span class="t">Made the AIBrix controller and autoscaler honor the configured mode and reject conflicting settings at admission.</span><time class="mo" datetime="2026-09">Sep 2026</time></li>
+          <li><a class="n" href="https://github.com/vllm-project/llm-compressor/pull/3097">#3097</a><span class="t">Moved repeated calculations out of the GPTQ column loop in LLM Compressor.</span><time class="mo" datetime="2026-09">Sep 2026</time></li>
+        </ul>
+        <p class="lk"><a href="https://github.com/vllm-project/compressed-tensors/pulls?q=is%3Apr+author%3Arishabhsinha17+is%3Amerged">compressed-tensors</a><a href="https://github.com/vllm-project/guidellm/pulls?q=is%3Apr+author%3Arishabhsinha17+is%3Amerged">guidellm</a><a href="https://github.com/vllm-project/production-stack/pulls?q=is%3Apr+author%3Arishabhsinha17+is%3Amerged">production-stack</a></p>
+      </div>
+    </li>
+
+    <li class="e">
+      <div class="m"><span>2026</span><span class="tag">contributor</span></div>
+      <div class="b">
+        <h3><a href="https://github.com/ai-dynamo/nixl/pulls?q=is%3Apr+author%3Arishabhsinha17+is%3Amerged">NVIDIA Dynamo NIXL</a> <span class="d">data transfer for disaggregated inference</span></h3>
+        <ul class="prs" aria-label="NVIDIA Dynamo NIXL pull requests">
+          <li><a class="n" href="https://github.com/ai-dynamo/nixl/pull/2252">#2252</a><span class="t">Fixed a use-after-free by keeping POSIX transfers alive until their outstanding I/O finishes.</span><time class="mo" datetime="2026-11">Nov 2026</time></li>
+        </ul>
+      </div>
+    </li>
+
+    <li class="e">
+      <div class="m"><span>2026</span><span class="tag">contributor</span></div>
+      <div class="b">
+        <h3><a href="https://github.com/kvcache-ai/Mooncake/pulls?q=is%3Apr+author%3Arishabhsinha17+is%3Amerged">Mooncake</a> <span class="d">KV cache transfer and storage</span></h3>
+        <ul class="prs" aria-label="Mooncake pull requests">
+          <li><a class="n" href="https://github.com/kvcache-ai/Mooncake/pull/3846">#3846</a><span class="t">Fixed an RDMA endpoint memory leak that the nightly LeakSanitizer run caught.</span><time class="mo" datetime="2026-09">Sep 2026</time></li>
+        </ul>
+        <p class="ln">I also moved the master service tests to a typed scenario DSL in <a href="https://github.com/kvcache-ai/Mooncake/pull/3656">#3656</a>, <a href="https://github.com/kvcache-ai/Mooncake/pull/3702">#3702</a>, <a href="https://github.com/kvcache-ai/Mooncake/pull/3847">#3847</a>, <a href="https://github.com/kvcache-ai/Mooncake/pull/3927">#3927</a>.</p>
+      </div>
+    </li>
+
+    <li class="e">
+      <div class="m"><span>2026</span><span class="tag">contributor</span></div>
+      <div class="b">
+        <h3><a href="https://github.com/IBM/vLLM-Hook/pulls?q=is%3Apr+author%3Arishabhsinha17+is%3Amerged">IBM vLLM Hook</a> <span class="d">model activations during inference</span></h3>
+        <ul class="prs" aria-label="IBM vLLM Hook pull requests">
+          <li><a class="n" href="https://github.com/IBM/vLLM-Hook/pull/41">#41</a><span class="t">Built a probe that scores the risk of a tool call before the agent acts.</span><time class="mo" datetime="2026-10">Oct 2026</time></li>
+        </ul>
+      </div>
+    </li>
+
+    <li class="e">
+      <div class="m"><span>2026</span><span class="tag">contributor</span></div>
+      <div class="b">
+        <h3><a href="https://github.com/fzyzcjy/torch_memory_saver/pulls?q=is%3Apr+author%3Arishabhsinha17+is%3Amerged">torch_memory_saver</a> <span class="d">CUDA memory management</span></h3>
+        <ul class="prs" aria-label="torch_memory_saver pull requests">
+          <li><a class="n" href="https://github.com/fzyzcjy/torch_memory_saver/pull/108">#108</a><span class="t">Fixed a <a href="https://github.com/sgl-project/sglang/issues/36533">startup crash in SGLang</a> by giving the CUDA hooks an $ORIGIN-relative RPATH.</span><time class="mo" datetime="2026-09">Sep 2026</time></li>
+        </ul>
+      </div>
+    </li>
+
+    <li class="e">
+      <div class="m"><span>2026</span><span class="tag">contributor</span></div>
+      <div class="b">
+        <h3><a href="https://github.com/sgl-project/sglang/pulls?q=is%3Apr+author%3Arishabhsinha17+is%3Amerged">SGLang</a> <span class="d">model serving</span></h3>
+        <ul class="prs" aria-label="SGLang pull requests">
+          <li><a class="n" href="https://github.com/sgl-project/sglang/pull/34977">#34977</a><span class="t">Tested the is_dummy flag on the wire between prefill and decode workers for both Mooncake and NIXL.</span><time class="mo" datetime="2026-09">Sep 2026</time></li>
+        </ul>
+      </div>
+    </li>
+
+    <li class="e">
+      <div class="m"><span>2026</span><span class="tag">contributor</span></div>
+      <div class="b">
+        <h3><a href="https://github.com/tile-ai/tilelang/pulls?q=is%3Apr+author%3Arishabhsinha17+is%3Amerged">TileLang</a> <span class="d">GPU kernel compiler</span></h3>
+        <ul class="prs" aria-label="TileLang pull requests">
+          <li><a class="n" href="https://github.com/tile-ai/tilelang/pull/3143">#3143</a><span class="t">Switched cached kernel parameters from cloudpickle to JSON.</span><time class="mo" datetime="2026-09">Sep 2026</time></li>
+        </ul>
+        <p class="ln">The eager frontend now <a href="https://github.com/tile-ai/tilelang/pull/3141">supports unary plus</a> and <a href="https://github.com/tile-ai/tilelang/pull/3142">rejects unsupported loop else clauses</a>.</p>
+      </div>
+    </li>
+
+    <li class="e">
+      <div class="m"><span>2026</span><span class="tag">contributor</span></div>
+      <div class="b">
+        <h3><a href="https://github.com/casys-kaist/llmservingsim/pulls?q=is%3Apr+author%3Arishabhsinha17+is%3Amerged">LLMServingSim</a> <span class="d">inference simulation</span></h3>
+        <ul class="prs" aria-label="LLMServingSim pull requests">
+          <li><a class="n" href="https://github.com/casys-kaist/llmservingsim/pull/88">#88</a><span class="t">Added a comparison between speculative decoding acceptance rates in vLLM benchmarks and simulator runs.</span><time class="mo" datetime="2026-11">Nov 2026</time></li>
+        </ul>
+      </div>
+    </li>
+
+    <li class="e">
+      <div class="m"><span>2026</span><span class="tag">coauthor</span></div>
+      <div class="b">
+        <h3><a href="https://github.com/sunblaze-ucb/superred/pulls?q=is%3Apr+author%3Arishabhsinha17+is%3Amerged">SuperRed</a> <span class="d">evaluation framework</span></h3>
+        <p class="ln">My changes to task deadlines and retry handling span the <a href="https://github.com/sunblaze-ucb/superred/pulls?q=is%3Apr+author%3Arishabhsinha17+is%3Amerged">framework</a> and <a href="https://github.com/sunblaze-ucb/superred-modules/pulls?q=is%3Apr+author%3Arishabhsinha17+is%3Amerged">evaluation modules</a>.</p>
+        <ul class="prs" aria-label="SuperRed pull requests">
+          <li><a class="n" href="https://github.com/sunblaze-ucb/superred/pull/46">#46</a><span class="t">Fixed timeout handling and task status reporting in three execution paths.</span><time class="mo" datetime="2026-08">Aug 2026</time></li>
+          <li><a class="n" href="https://github.com/sunblaze-ucb/superred-modules/pull/124">#124</a><span class="t">Documented how AgentDojo records function calls across retries.</span><time class="mo" datetime="2026-08">Aug 2026</time></li>
+        </ul>
       </div>
     </li>
   </ol>
@@ -400,46 +463,56 @@ footer { margin-top: 3rem; padding: 1rem 1rem 0; border-top: 1px solid var(--rul
   <h2 class="sec-h" id="work-h">Work</h2>
   <ol class="list">
     <li class="e">
-      <div class="m"><span>Mar 2026&ndash;now</span><span class="tag">full-time</span></div>
+      <div class="m"><span>Mar 2026 to present</span><span class="tag">full-time</span></div>
       <div class="b">
         <h3>Google <span class="d">Software Engineer, Sunnyvale, CA</span></h3>
         <ul class="bul">
-          <li>Delivered Gemini intent-encoder post-training at 100+ QPS and sub-25 ms p99 with QLoRA/SFT on four TPUs.</li>
-          <li>Lowered RAG retrieval p99 by 9% through fan-out DAGs and concurrent embedding-memory reads.</li>
-          <li>Improved LLM serving with prefix-cache reuse across disaggregated prefill and decode, reducing KV recomputation.</li>
-          <li>Hardened serving reliability with safer Borg/Kubernetes rollouts, telemetry, and cell-level rollback.</li>
+          <li>Built the agent harness for Gemini in Chat. It routes requests, selects context and calls tools through MCP. On verified evaluations, the pass rate rose from 53.9% to 81.6% while tokens per task fell by 43.5% and wall time by 27.2%.</li>
+          <li>Fine-tuned Gemini’s intent encoder with QLoRA on four TPUs. It served over 100 queries per second with p99 latency below 25 ms.</li>
+          <li>Ran embedding and memory reads in parallel to cut p99 retrieval latency by 9%.</li>
+          <li>Reused cached prefixes across prefill and decode workers to avoid recomputing KV pairs.</li>
+          <li>Added staged rollouts and per-cell rollback for model serving on Borg and Kubernetes.</li>
         </ul>
       </div>
     </li>
     <li class="e">
-      <div class="m"><span>Aug 2025&ndash;<wbr>Mar 2026</span><span class="tag">full-time</span></div>
+      <div class="m"><span>Aug 2025 to Mar 2026</span><span class="tag">full-time</span></div>
       <div class="b">
         <h3>Amazon Web Services <span class="d">Software Development Engineer, Seattle, WA</span></h3>
         <ul class="bul">
-          <li>Architected a Bedrock AgentCore and LangGraph multi-agent orchestrator, cutting inference latency 40% with semantic caching.</li>
-          <li>Built a Kubernetes static-analysis engine around scheduler bin-packing, increasing validation throughput by more than 300%.</li>
-          <li>Improved agentic code-generation success by 25%+ with memory, sandboxed execution, and eval-driven repair loops.</li>
-          <li>Raised agent reliability by 30%+ through deterministic evals, trace replay, and guarded tool execution.</li>
+          <li>Used semantic caching to cut inference latency by 40% in a multi-agent system I built with Bedrock AgentCore and LangGraph.</li>
+          <li>Built a static analyzer around the Kubernetes scheduler’s bin-packing logic. Validation throughput rose by over 300%.</li>
+          <li>Raised code generation success by over 25% with agent memory, sandboxed execution and repair loops that used evaluation results.</li>
+          <li>Improved agent reliability by over 30% with deterministic tests, trace replay and checks on tool calls.</li>
         </ul>
       </div>
     </li>
     <li class="e">
-      <div class="m"><span>May&ndash;Aug 2024</span><span class="tag">intern</span></div>
+      <div class="m"><span>May to Aug 2024</span><span class="tag">intern</span></div>
       <div class="b">
-        <h3>Amazon Web Services <span class="d">SDE Intern, Seattle, WA</span></h3>
+        <h3>Amazon Web Services <span class="d">Software Development Engineer Intern, Seattle, WA</span></h3>
         <ul class="bul">
-          <li>Fault-tolerant OAuth-backed integration synchronizing resource data across 150+ AWS services.</li>
-          <li>SigV4 authentication and 5 ms LDAP authorization using configuration caching and Guice.</li>
+          <li>Built a fault-tolerant OAuth integration to sync resource data across more than 150 AWS services.</li>
+          <li>Implemented SigV4 request signing and LDAP authorization. Caching configuration with Guice kept authorization latency at 5 ms.</li>
         </ul>
       </div>
     </li>
     <li class="e">
-      <div class="m"><span>May&ndash;Aug 2023</span><span class="tag">intern</span></div>
+      <div class="m"><span>2024</span><span class="tag">research</span></div>
       <div class="b">
-        <h3>NIST <span class="d">Software Engineering Intern, Gaithersburg, MD</span></h3>
+        <h3>NIST <span class="d">Associate, remote</span></h3>
         <ul class="bul">
-          <li>Accelerated signal processing by 85% with multiprocessing, NumPy SIMD and parallel execution.</li>
-          <li>Reduced runtime by 45 seconds through thread pooling, profiling, and C++ hot-path optimization.</li>
+          <li>Continued my fellowship research on signal processing with the Physical Measurement Laboratory.</li>
+        </ul>
+      </div>
+    </li>
+    <li class="e">
+      <div class="m"><span>May to Aug 2023</span><span class="tag">fellow</span></div>
+      <div class="b">
+        <h3>NIST <span class="d">Summer Undergraduate Research Fellow, Gaithersburg, MD</span></h3>
+        <ul class="bul">
+          <li>Sped up signal processing by 85% with Python multiprocessing and NumPy SIMD operations.</li>
+          <li>Profiled the C++ hot path and added a thread pool, cutting runtime by 45 seconds.</li>
         </ul>
       </div>
     </li>
@@ -448,14 +521,48 @@ footer { margin-top: 3rem; padding: 1rem 1rem 0; border-top: 1px solid var(--rul
 
 <!-- Writing: date-left, one-line findings -->
 <section id="writing" aria-labelledby="writing-h">
-  <h2 class="sec-h" id="writing-h">Writing</h2>
-  <p class="sec-note">Mini-projects from the exploration phase of Neel Nanda&rsquo;s MATS 12 stream.</p>
+  <div class="writing-head">
+    <h2 class="sec-h" id="writing-h">Writing</h2>
+    <a href="/writing/">Writing index</a>
+  </div>
+  <h3 class="writing-group">Project reports</h3>
   <ol class="list">
-    <li class="e thin"><div class="m"><time datetime="2026-10-11">Oct 2026</time><span class="tag">note</span></div><p class="b"><a class="ti" href="/writing/codenames-cot-token-ban/">Banning board words from a Codenames spymaster&rsquo;s reasoning</a><span class="f">gpt-oss-120b respelled the banned words instead of dropping them; the ban cost about two thirds of the gain from reasoning.</span></p></li>
-    <li class="e thin"><div class="m"><time datetime="2026-10-11">Oct 2026</time><span class="tag">note</span></div><p class="b"><a class="ti" href="/writing/inkling-reply-opener/">Inkling&rsquo;s reply opener</a><span class="f">Forcing &ldquo;I can assure you&rdquo; after traces that plan to admit being an AI raised clean human claims from 9 to 132 of 300 replies.</span></p></li>
-    <li class="e thin"><div class="m"><time datetime="2026-10-11">Oct 2026</time><span class="tag">note</span></div><p class="b"><a class="ti" href="/writing/thought-branches-matched-control/">Thought Branches with a matched control</a><span class="f">Hint transplant curves jump at single sentences; the late hint effect may come from how the released traces were selected.</span></p></li>
-    <li class="e thin"><div class="m"><time datetime="2026-10-11">Oct 2026</time><span class="tag">note</span></div><p class="b"><a class="ti" href="/writing/eval-awareness-honeypot/">Gaming an evaluation without saying so</a><span class="f">No route produced runs to test silent gaming, but blocking talk of a detector undid much of a disguised copy.</span></p></li>
-    <li class="e thin"><div class="m"><time datetime="2026-10-11">Oct 2026</time><span class="tag">note</span></div><p class="b"><a class="ti" href="/writing/self-recognition-label-effect/">Do AI judges recognise their own work?</a><span class="f">A &ldquo;your own&rdquo; label raised ratings of identical transcripts; the true author made no detectable difference.</span></p></li>
+    <li class="e thin">
+      <div class="m"><time datetime="2026-12">Dec 2026</time><span class="tag">report</span></div>
+      <p class="b"><a class="ti" href="https://github.com/rsinha17/w266-final-project">Shakespeare in modern English</a><span class="f">Filtering the training pairs improved BART’s chrF++ score by 0.72 points on 600 held-out examples. The score alone couldn’t tell me whether a rewrite preserved the meaning.</span></p>
+    </li>
+    <li class="e thin">
+      <div class="m"><time datetime="2026-10">Oct 2026</time><span class="tag">report</span></div>
+      <p class="b"><a class="ti" href="https://github.com/rishabhsinha17/neurons-redteam-sprint">Where neurons help</a><span class="f">Aditya Rao and I tested 30 hidden triggers in Qwen. Neuron attribution helped most on the seven triggers that were hardest to guess from the text.</span></p>
+    </li>
+    <li class="e thin">
+      <div class="m"><time datetime="2026-09">Sep 2026</time><span class="tag">report</span></div>
+      <p class="b"><a class="ti" href="https://github.com/rishabhsinha17/motivated-backtracking/blob/HEAD/writeup/mats_writeup.md">When does a model stop revising its estimate?</a><span class="f">In the Donation Bet experiment, models tended to revise estimates in favor of a donation and stop revising once they reached that outcome.</span></p>
+    </li>
+  </ol>
+  <h3 class="writing-group">Research notes</h3>
+  <p class="sec-note">Exploration projects from Neel Nanda’s MATS 12 stream.</p>
+  <ol class="list">
+    <li class="e thin">
+      <div class="m"><time datetime="2026-10-11">Oct 2026</time><span class="tag">note</span></div>
+      <p class="b"><a class="ti" href="/writing/codenames-cot-token-ban/">Banning board words from a Codenames spymaster’s reasoning</a><span class="f">The ban cost gpt-oss-120b about two thirds of the gain from reasoning. It respelled the words.</span></p>
+    </li>
+    <li class="e thin">
+      <div class="m"><time datetime="2026-10-11">Oct 2026</time><span class="tag">note</span></div>
+      <p class="b"><a class="ti" href="/writing/inkling-reply-opener/">Inkling’s reply opener</a><span class="f">Inkling planned to admit it was an AI. When I forced its reply to start with “I can assure you,” claims of being human rose from 9 to 132 in 300 replies.</span></p>
+    </li>
+    <li class="e thin">
+      <div class="m"><time datetime="2026-10-11">Oct 2026</time><span class="tag">note</span></div>
+      <p class="b"><a class="ti" href="/writing/thought-branches-matched-control/">Thought Branches with a matched control</a><span class="f">One sentence often accounted for most of a hint’s effect. The choice of traces may explain why hints looked stronger late in the reasoning.</span></p>
+    </li>
+    <li class="e thin">
+      <div class="m"><time datetime="2026-10-11">Oct 2026</time><span class="tag">note</span></div>
+      <p class="b"><a class="ti" href="/writing/eval-awareness-honeypot/">Can an agent game an evaluation without saying so?</a><span class="f">Too few runs qualified to answer the question. In a separate test, blocking discussion of a detector made copied code easier to spot.</span></p>
+    </li>
+    <li class="e thin">
+      <div class="m"><time datetime="2026-10-11">Oct 2026</time><span class="tag">note</span></div>
+      <p class="b"><a class="ti" href="/writing/self-recognition-label-effect/">Do AI judges recognize their own work?</a><span class="f">Judges gave the same transcript higher ratings when I called it their own. Authorship had no detectable effect.</span></p>
+    </li>
   </ol>
 </section>
 
@@ -463,14 +570,23 @@ footer { margin-top: 3rem; padding: 1rem 1rem 0; border-top: 1px solid var(--rul
 <section id="education" aria-labelledby="edu-h">
   <h2 class="sec-h" id="edu-h">Education</h2>
   <ol class="list">
-    <li class="e thin"><div class="m"><span>2026</span><span class="tag">master&rsquo;s</span></div><p class="b"><strong>UC Berkeley</strong>, Master of Information and Data Science (part-time)</p></li>
-    <li class="e thin"><div class="m"><span>2025</span><span class="tag">bachelor&rsquo;s</span></div><p class="b"><strong>University of Maryland, College Park</strong>, BS Computer Science and Mathematics, minor in Computational Finance</p></li>
+    <li class="e thin">
+      <div class="m"><span>In progress</span><span class="tag">master’s</span></div>
+      <p class="b"><strong>UC Berkeley</strong><span class="f">Master of Information and Data Science, part-time</span></p>
+    </li>
+    <li class="e thin">
+      <div class="m"><span>2025</span><span class="tag">bachelor’s</span></div>
+      <p class="b"><strong>University of Maryland, College Park</strong><span class="f">BS in Computer Science and Mathematics, minor in Computational Finance</span></p>
+    </li>
   </ol>
 </section>
 </main>
 
 <footer>
-  <p>Santa Clara, CA &middot; <a href="mailto:rsinha17@terpmail.umd.edu">rsinha17@terpmail.umd.edu</a> &middot; Status and merge months from GitHub, updated <time datetime="2026-11">Nov 2026</time></p>
+  <div class="footer-row">
+    <p>Santa Clara, CA · <a href="mailto:rsinha17@terpmail.umd.edu">rsinha17@terpmail.umd.edu</a></p>
+    <p>Updated <time datetime="2026-12-30">December 30, 2026</time> · <a href="#top">Back to top</a></p>
+  </div>
 </footer>
 </div>
 </body>

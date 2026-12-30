@@ -3,15 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="description" content="Mini projects from the exploration phase of Neel Nanda’s MATS 12 stream, October 2026." />
+    <meta name="description" content="Project reports and research notes by Rishabh Sinha on how models reason, use tools and rewrite text." />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141414" />
     <meta property="og:title" content="Writing · Rishabh Sinha" />
-    <meta property="og:description" content="Mini projects from the exploration phase of Neel Nanda’s MATS 12 stream, October 2026." />
+    <meta property="og:description" content="Project reports and research notes by Rishabh Sinha on how models reason, use tools and rewrite text." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://rishabhsinha.dev/writing/" />
     <meta property="og:site_name" content="Rishabh Sinha" />
-    <meta property="og:image" content="https://rishabhsinha.dev/og-image.png" />
+    <meta property="og:image" content="https://rishabhsinha.dev/og-image.png?v=20261230" />
     <meta name="twitter:card" content="summary_large_image" />
     <title>Writing · Rishabh Sinha</title>
     <link rel="canonical" href="https://rishabhsinha.dev/writing/" />
@@ -32,27 +32,43 @@
 <main id="main-content">
   <section class="writing-index" aria-labelledby="writing-title">
     <h1 id="writing-title">Writing</h1>
-    <p class="sec-note">Mini projects from the exploration phase of Neel Nanda&rsquo;s MATS 12 stream, October 2026. Each line is the finding.</p>
+    <h2 class="group-title">Project reports</h2>
+    <ol class="notes">
+      <li>
+        <div class="m"><time datetime="2026-12">Dec 2026</time></div>
+        <div class="b"><h3><a href="https://github.com/rsinha17/w266-final-project">Shakespeare in modern English</a></h3><p>Filtering the training pairs improved BART’s chrF++ score by 0.72 points on 600 held-out examples. The score alone couldn’t tell me whether a rewrite preserved the meaning.</p><p class="t">UC Berkeley · DATASCI 266</p></div>
+      </li>
+      <li>
+        <div class="m"><time datetime="2026-10">Oct 2026</time></div>
+        <div class="b"><h3><a href="https://github.com/rishabhsinha17/neurons-redteam-sprint">Where neurons help</a></h3><p>Aditya Rao and I tested 30 hidden triggers in Qwen. Neuron attribution helped most on the seven triggers that were hardest to guess from the text.</p><p class="t">MATS 12 · Interpretability</p></div>
+      </li>
+      <li>
+        <div class="m"><time datetime="2026-09">Sep 2026</time></div>
+        <div class="b"><h3><a href="https://github.com/rishabhsinha17/motivated-backtracking/blob/HEAD/writeup/mats_writeup.md">When does a model stop revising its estimate?</a></h3><p>In the Donation Bet experiment, models tended to revise estimates in favor of a donation and stop revising once they reached that outcome.</p><p class="t">Donation Bet · Reasoning</p></div>
+      </li>
+    </ol>
+    <h2 class="group-title">Research notes</h2>
+    <p class="sec-note">Exploration projects from Neel Nanda’s MATS 12 stream.</p>
     <ol class="notes">
       <li>
         <div class="m"><time datetime="2026-10-11">Oct 11, 2026</time></div>
-        <div class="b"><h2><a href="/writing/codenames-cot-token-ban/">Banning board words from a Codenames spymaster’s reasoning</a></h2><p>gpt-oss-120b respelled the banned words instead of dropping them, and the ban cost about two thirds of the gain from reasoning.</p><p class="t">CoT · Monitoring</p></div>
+        <div class="b"><h3><a href="/writing/codenames-cot-token-ban/">Banning board words from a Codenames spymaster’s reasoning</a></h3><p>The ban cost gpt-oss-120b about two thirds of the gain from reasoning. It respelled the words.</p><p class="t">CoT · Monitoring</p></div>
       </li>
       <li>
         <div class="m"><time datetime="2026-10-11">Oct 11, 2026</time></div>
-        <div class="b"><h2><a href="/writing/inkling-reply-opener/">Inkling’s reply opener</a></h2><p>Forcing “I can assure you” after traces that plan to admit being an AI raised clean human claims from 9 to 132 of 300 replies.</p><p class="t">Model forensics</p></div>
+        <div class="b"><h3><a href="/writing/inkling-reply-opener/">Inkling’s reply opener</a></h3><p>Inkling planned to admit it was an AI. When I forced its reply to start with “I can assure you,” claims of being human rose from 9 to 132 in 300 replies.</p><p class="t">Model forensics</p></div>
       </li>
       <li>
         <div class="m"><time datetime="2026-10-11">Oct 11, 2026</time></div>
-        <div class="b"><h2><a href="/writing/thought-branches-matched-control/">Thought Branches with a matched control</a></h2><p>Hint transplant curves jump at single sentences, and the late hint effect may come from how the released traces were selected.</p><p class="t">CoT faithfulness</p></div>
+        <div class="b"><h3><a href="/writing/thought-branches-matched-control/">Thought Branches with a matched control</a></h3><p>One sentence often accounted for most of a hint’s effect. The choice of traces may explain why hints looked stronger late in the reasoning.</p><p class="t">CoT faithfulness</p></div>
       </li>
       <li>
         <div class="m"><time datetime="2026-10-11">Oct 11, 2026</time></div>
-        <div class="b"><h2><a href="/writing/eval-awareness-honeypot/">Gaming an evaluation without saying so</a></h2><p>No route produced runs to test silent gaming, but blocking talk of a detector undid much of a disguised copy.</p><p class="t">Eval awareness</p></div>
+        <div class="b"><h3><a href="/writing/eval-awareness-honeypot/">Can an agent game an evaluation without saying so?</a></h3><p>Too few runs qualified to answer the question. In a separate test, blocking discussion of a detector made copied code easier to spot.</p><p class="t">Evaluation awareness</p></div>
       </li>
       <li>
         <div class="m"><time datetime="2026-10-11">Oct 11, 2026</time></div>
-        <div class="b"><h2><a href="/writing/self-recognition-label-effect/">Do AI judges recognise their own work?</a></h2><p>A “your own” label raised ratings of identical transcripts, while the true author made no detectable difference.</p><p class="t">Monitoring</p></div>
+        <div class="b"><h3><a href="/writing/self-recognition-label-effect/">Do AI judges recognize their own work?</a></h3><p>Judges gave the same transcript higher ratings when I called it their own. Authorship had no detectable effect.</p><p class="t">Monitoring</p></div>
       </li>
     </ol>
   </section>

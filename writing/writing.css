@@ -152,7 +152,8 @@ strong { font-weight: 600; }
 .writing-index { padding-block: 2.5rem 0; }
 .writing-index h1 { margin: 0; font: 600 var(--fs-xl)/1.2 var(--serif); }
 .writing-index .sec-note { margin: 0.5rem 0 0; color: var(--meta); max-width: 65ch; font-size: var(--fs-base); }
-.notes { margin: 1.5rem 0 0; padding: 0; list-style: none; font-size: var(--fs-base); }
+.group-title { margin: 2.25rem 0 0; font: 600 var(--fs-lg)/1.25 var(--serif); }
+.notes { margin: 0.85rem 0 0; padding: 0; list-style: none; font-size: var(--fs-base); }
 .notes li {
   display: grid;
   grid-template-columns: var(--left) minmax(0, 1fr);
@@ -162,7 +163,7 @@ strong { font-weight: 600; }
 }
 .notes .m { padding-top: 0.15rem; font-size: var(--fs-sm); color: var(--meta); font-variant-numeric: tabular-nums; }
 .notes .b { min-width: 0; max-width: 65ch; }
-.notes h2 { margin: 0; font: 600 var(--fs-md)/1.35 var(--serif); }
+.notes h3 { margin: 0; font: 600 var(--fs-md)/1.35 var(--serif); }
 .notes p { margin: 0.2rem 0 0; }
 .notes .t { margin-top: 0.2rem; font-size: var(--fs-sm); color: var(--meta); }
 @media (max-width: 520px) {

@@ -1,11 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#ffffff"/>
-  <rect x="0" y="0" width="1200" height="8" fill="#1f5fbf"/>
-  <text x="80" y="200" fill="#1b1b1b" font-family="'Source Serif 4', Georgia, 'Times New Roman', serif" font-size="84" font-weight="600">Rishabh Sinha</text>
-  <text x="80" y="275" fill="#1b1b1b" font-family="'Source Sans 3', 'Segoe UI', Arial, sans-serif" font-size="34">Software engineer at Google, working on Gemini serving</text>
-  <line x1="80" y1="330" x2="1120" y2="330" stroke="#e6e6e6" stroke-width="2"/>
-  <text x="80" y="395" fill="#666666" font-family="'Source Sans 3', 'Segoe UI', Arial, sans-serif" font-size="28">Collaborator and core contributor, kvcached</text>
-  <text x="80" y="445" fill="#666666" font-family="'Source Sans 3', 'Segoe UI', Arial, sans-serif" font-size="28">Exposure Is Not Commitment, Agents in the Wild @ NeurIPS 2026</text>
-  <text x="80" y="495" fill="#666666" font-family="'Source Sans 3', 'Segoe UI', Arial, sans-serif" font-size="28">LLM inference, KV-cache systems, monitoring tool-using agents</text>
-  <text x="1120" y="575" fill="#1f5fbf" font-family="'Source Sans 3', 'Segoe UI', Arial, sans-serif" font-size="26" text-anchor="end">rishabhsinha.dev</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title">
+  <title id="title">Rishabh Sinha · Gemini at Google · SuperRed at ICLR 2027</title>
+  <rect width="1200" height="630" fill="#fff"/>
+  <path fill="#1f5fbf" d="M0 0h1200v9H0z"/>
+  <g font-family="Helvetica Neue, Arial, sans-serif">
+    <text x="78" y="157" font-family="Georgia, serif" font-weight="bold" font-size="85" letter-spacing="-2" fill="#1b1b1b">Rishabh Sinha</text>
+    <text x="82" y="229" font-size="38" fill="#323232">Software engineer at Google</text>
+    <text x="82" y="284" font-size="34" fill="#555">Gemini in Chat and LLM inference</text>
+    <path stroke="#d7dce4" stroke-width="2" d="M82 343h1035"/>
+    <text x="82" y="414" font-size="35" font-weight="bold" fill="#1f5fbf">SuperRed · ICLR 2027</text>
+    <text x="82" y="474" font-size="32" fill="#323232">AIWILD workshop and PAIEC · NeurIPS 2026</text>
+    <text x="82" y="566" font-size="27" fill="#555">kvcached · inference-perf</text>
+    <text x="1117" y="566" font-size="27" text-anchor="end" fill="#1f5fbf">rishabhsinha.dev</text>
+  </g>
 </svg>
