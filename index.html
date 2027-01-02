@@ -472,11 +472,11 @@ footer { margin-top: 3rem; padding: 1rem 1rem 0; border-top: 1px solid var(--rul
       <div class="b">
         <h3>Google <span class="d">Software Engineer, Sunnyvale, CA</span></h3>
         <ul class="bul">
-          <li>Built a 298-task evaluation harness for Gemini in Chat. It checks for side effects such as sending an extra message. On this benchmark, the new command-line tools raised the agent’s solve rate from 43.6% to 87.9% and cut token use by 26%.</li>
-          <li>Deployed an on-call coding agent that mitigated 7 incidents and merged 11 production fixes. Each fix required two human approvals.</li>
-          <li>Routed 477 tasks between engineers and agents through an MCP server I built. The server stored requests and replies in Spanner and removed Google Drive links the recipient couldn’t open.</li>
-          <li>Fine-tuned Chat’s mixture-of-experts intent classifier with a JAX pipeline for distributed training on 16 TPUs. False triggers fell 28.8% at 95% recall.</li>
-          <li>Calibrated four LLM judges with human feedback to track model quality across more than 5,000 Chat turns a week. They check whether sources support an answer and whether the agent chose the right tools.</li>
+          <li>Built an evaluation harness for Gemini in Chat. It checks for side effects such as sending an extra message. On this benchmark, command-line tools raised the agent’s solve rate and cut token use.</li>
+          <li>Deployed an on-call coding agent that mitigated incidents and prepared production fixes. Engineers reviewed each fix.</li>
+          <li>Routed tasks between engineers and agents through an MCP server I built with Spanner. The server checked file permissions before sharing links.</li>
+          <li>Fine-tuned an intent classifier with a JAX pipeline for distributed training on TPUs, reducing false triggers at high recall.</li>
+          <li>Calibrated LLM judges with human feedback to track model quality in production. They check whether sources support an answer and whether the agent chose the right tools.</li>
         </ul>
       </div>
     </li>
