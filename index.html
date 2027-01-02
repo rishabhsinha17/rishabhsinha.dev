@@ -472,11 +472,11 @@ footer { margin-top: 3rem; padding: 1rem 1rem 0; border-top: 1px solid var(--rul
       <div class="b">
         <h3>Google <span class="d">Software Engineer, Sunnyvale, CA</span></h3>
         <ul class="bul">
-          <li>Built the agent harness for Gemini in Chat. It routes requests, selects context and calls tools through MCP. On verified evaluations, the pass rate rose from 53.9% to 81.6% while tokens per task fell by 43.5% and wall time by 27.2%.</li>
-          <li>Fine-tuned Gemini’s intent encoder with QLoRA on four TPUs. It served over 100 queries per second with p99 latency below 25 ms.</li>
-          <li>Ran embedding and memory reads in parallel to cut p99 retrieval latency by 9%.</li>
-          <li>Reused cached prefixes across prefill and decode workers to avoid recomputing KV pairs.</li>
-          <li>Added staged rollouts and per-cell rollback for model serving on Borg and Kubernetes.</li>
+          <li>Built a 298-task evaluation harness for Gemini in Chat. It checks for side effects such as sending an extra message. On this benchmark, the new command-line tools raised the agent’s solve rate from 43.6% to 87.9% and cut token use by 26%.</li>
+          <li>Deployed an on-call coding agent that mitigated 7 incidents and merged 11 production fixes. Each fix required two human approvals.</li>
+          <li>Routed 477 tasks between engineers and agents through an MCP server I built. The server stored requests and replies in Spanner and removed Google Drive links the recipient couldn’t open.</li>
+          <li>Fine-tuned Chat’s mixture-of-experts intent classifier with a JAX pipeline for distributed training on 16 TPUs. False triggers fell 28.8% at 95% recall.</li>
+          <li>Calibrated four LLM judges with human feedback to track model quality across more than 5,000 Chat turns a week. They check whether sources support an answer and whether the agent chose the right tools.</li>
         </ul>
       </div>
     </li>
@@ -485,10 +485,10 @@ footer { margin-top: 3rem; padding: 1rem 1rem 0; border-top: 1px solid var(--rul
       <div class="b">
         <h3>Amazon Web Services <span class="d">Software Development Engineer, Seattle, WA</span></h3>
         <ul class="bul">
-          <li>Used semantic caching to cut inference latency by 40% in a multi-agent system I built with Bedrock AgentCore and LangGraph.</li>
-          <li>Built a static analyzer around the Kubernetes scheduler’s bin-packing logic. Validation throughput rose by over 300%.</li>
-          <li>Raised code generation success by over 25% with agent memory, sandboxed execution and repair loops that used evaluation results.</li>
-          <li>Improved agent reliability by over 30% with deterministic tests, trace replay and checks on tool calls.</li>
+          <li>Used LangGraph for agent orchestration on Amazon Bedrock AgentCore. A semantic cache reused results for similar requests, cutting inference latency by 40%.</li>
+          <li>Wrote a static analyzer that simulates Kubernetes pod placement based on available node resources. Validation throughput more than quadrupled.</li>
+          <li>Developed a tool that generates Kotlin scripts from method signatures and types in Java SDK bytecode. I used Anthropic’s Sonnet model on Bedrock to grade the scripts against 15 criteria.</li>
+          <li>Added deterministic trace replay to an agent test harness to reproduce multi-step failures and check which tool calls the safeguards blocked.</li>
         </ul>
       </div>
     </li>
@@ -497,8 +497,8 @@ footer { margin-top: 3rem; padding: 1rem 1rem 0; border-top: 1px solid var(--rul
       <div class="b">
         <h3>Amazon Web Services <span class="d">Software Development Engineer Intern, Seattle, WA</span></h3>
         <ul class="bul">
-          <li>Built a fault-tolerant OAuth integration to sync resource data across more than 150 AWS services.</li>
-          <li>Implemented SigV4 request signing and LDAP authorization. Caching configuration with Guice kept authorization latency at 5 ms.</li>
+          <li>Built an OAuth integration that synced resources and tags across more than 150 AWS services and queued failed updates for retry.</li>
+          <li>Implemented SigV4 request signing and LDAP authorization for AWS API calls. With cached configuration, authorization took about 5 ms.</li>
         </ul>
       </div>
     </li>
@@ -516,8 +516,8 @@ footer { margin-top: 3rem; padding: 1rem 1rem 0; border-top: 1px solid var(--rul
       <div class="b">
         <h3>NIST <span class="d">Summer Undergraduate Research Fellow, Gaithersburg, MD</span></h3>
         <ul class="bul">
-          <li>Sped up signal processing by 85% with Python multiprocessing and NumPy SIMD operations.</li>
-          <li>Profiled the C++ hot path and added a thread pool, cutting runtime by 45 seconds.</li>
+          <li>Cut 45 seconds from a magnetic particle imaging simulation by splitting signal calculations across Python worker processes.</li>
+          <li>Calibrated 14 infrared images in SciPy using 28 reference readings, then compared the measured temperature profiles with COMSOL simulations.</li>
         </ul>
       </div>
     </li>
